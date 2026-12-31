@@ -4,7 +4,18 @@ from .op_apply_instruction import APPLY_INSTRUCTION_OT_Operator
 from .op_render_sequence import RENDER_SEQUENCE_OT_Operator, VSE_INSTRUCTOR_OT_UploadRender
 from .op_start_server import VSE_INSTRUCTOR_OT_ServerToggle
 from .op_export_json import SEQUENCER_OT_export_json
+from .op_export_scene_config import VSE_INSTRUCTOR_OT_ExportSceneConfig
 from .op_stream import VSE_INSTRUCTOR_OT_StreamStop
+from .ui_ops_remote import (
+    RO_OT_connect,
+    RO_OT_disconnect,
+    RO_OT_load_object,
+    RO_OT_remove_object,
+    RO_OT_refresh_object,
+    RO_OT_toggle_play,
+    RO_OT_clear_log,
+)
+from .op_profile_auth import classes as profile_auth_classes
 
 classes = [
     IMPORT_INSTRUCTION_OT_Operator,
@@ -13,8 +24,16 @@ classes = [
     VSE_INSTRUCTOR_OT_UploadRender,
     VSE_INSTRUCTOR_OT_ServerToggle,
     SEQUENCER_OT_export_json,
+    VSE_INSTRUCTOR_OT_ExportSceneConfig,
     VSE_INSTRUCTOR_OT_StreamStop,
-]
+    RO_OT_connect,
+    RO_OT_disconnect,
+    RO_OT_load_object,
+    RO_OT_remove_object,
+    RO_OT_refresh_object,
+    RO_OT_toggle_play,
+    RO_OT_clear_log,
+] + list(profile_auth_classes)
 
 def register():
     for cls in classes:

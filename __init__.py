@@ -1,35 +1,52 @@
 bl_info = {
-    "name": "VSE Instructor",
+    "name": "Blender Remote",
     "author": "Immanuel Savvy",
-    "version": (0, 1),
+    "version": (0, 1, 0),
     "blender": (4, 5, 0),
-    "location": "VSE > Sidebar > VSE Instructor",
-    "description": "Build Blender VSE sequences from JSON instructions",
+    "location": "Sequencer and 3D View > Sidebar",
+    "description": "Build VSE sequences and manage remote Blender objects",
     "category": "Sequencer",
 }
 
-import bpy
+# -----------------------------
+# Reload support
+# -----------------------------
+_needs_reload = "bpy" in locals()
 
-# -----------------------------
-# Import Submodules
-# -----------------------------
-from . import ops
-from . import ui
-# from .core.vse_builder import start_status_worker
+try:
+    import bpy
+except ModuleNotFoundError:  # pragma: no cover - Blender-only environment
+    bpy = None
+
+if bpy is not None:
+    from . import ops
+    from . import ui
+    # from .core.vse_builder import start_status_worker
+
+    if _needs_reload:
+        import importlib
+        importlib.reload(ops)
+        importlib.reload(ui)
+        # importlib.reload(vse_builder)  # uncomment when you use it
+        print("Blender Remote reloaded - test change")
 
 # -----------------------------
 # Registration
 # -----------------------------
 def register():
+    if bpy is None:
+        return
     # start_status_worker()
     ops.register()
     ui.register()
-    print("VSE Instructor registered")
+    print("Blender Remote registered")
 
 def unregister():
+    if bpy is None:
+        return
     ui.unregister()
     ops.unregister()
-    print("VSE Instructor unregistered")
+    print("Blender Remote unregistered")
 
 if __name__ == "__main__":
     register()

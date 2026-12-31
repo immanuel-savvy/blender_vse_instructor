@@ -3,6 +3,20 @@ from .panel_main import VSE_INSTRUCTOR_PT_MainPanel, VSEInstructorProperties
 from .panel_server import VSE_INSTRUCTOR_PT_ServerPanel, VSEInstructorServerProperties, VSEServerLogLine
 from .panel_logs import VSE_INSTRUCTOR_PT_Logs, VSE_INSTRUCTOR_UL_Logs
 from .panel_stream import VIEW3D_PT_vse_instructor_stream
+from .panel_scene_config import VIEW3D_PT_vse_instructor_scene_config
+from .ui_props_remote import RO_LoadedObjectItem, RO_Settings
+from .ui_props_scene_config import SceneConfigExportSettings
+from .panel_remote_objects import (
+    RO_UL_objects,
+    RO_PT_connection,
+    RO_PT_objects,
+    RO_PT_properties,
+    RO_PT_runtime,
+    RO_PT_model_info,
+    RO_PT_event_log,
+)
+from .panel_profile import classes as profile_panel_classes
+from .ui_props_profile import BlenderRemotePreferences, ProfileCredentials
 
 
 def _camera_stream_setting_update(self, context):
@@ -20,7 +34,21 @@ classes = [
     VSEInstructorServerProperties,
     VSE_INSTRUCTOR_PT_Logs,
     VIEW3D_PT_vse_instructor_stream,
-]
+    VIEW3D_PT_vse_instructor_scene_config,
+    RO_LoadedObjectItem,
+    RO_Settings,
+    SceneConfigExportSettings,
+    RO_UL_objects,
+    RO_PT_connection,
+    RO_PT_objects,
+    RO_PT_properties,
+    RO_PT_runtime,
+    RO_PT_model_info,
+    RO_PT_event_log,
+] + [
+    BlenderRemotePreferences,
+    ProfileCredentials,
+] + list(profile_panel_classes)
 
 def register_class_safe(cls):
     try:
@@ -41,12 +69,25 @@ def register():
     for cls in classes:
         register_class_safe(cls)
 
+    from ..core.remote_events import PropertyChangeWatcher
+    PropertyChangeWatcher.install()
+
     # Pointer properties
     if not hasattr(bpy.types.Scene, "vse_instructor_props"):
         bpy.types.Scene.vse_instructor_props = bpy.props.PointerProperty(type=VSEInstructorProperties)
 
     if not hasattr(bpy.types.Scene, "vse_instructor_server_props"):
         bpy.types.Scene.vse_instructor_server_props = bpy.props.PointerProperty(type=VSEInstructorServerProperties)
+    if not hasattr(bpy.types.Scene, "ro_settings"):
+        bpy.types.Scene.ro_settings = bpy.props.PointerProperty(type=RO_Settings)
+    if not hasattr(bpy.types.Scene, "vse_scene_config_settings"):
+        bpy.types.Scene.vse_scene_config_settings = bpy.props.PointerProperty(
+            type=SceneConfigExportSettings
+        )
+    if not hasattr(bpy.types.WindowManager, "remote_profile_credentials"):
+        bpy.types.WindowManager.remote_profile_credentials = bpy.props.PointerProperty(
+            type=ProfileCredentials
+        )
 
     # Register stream properties from the viewport panel module
     if not hasattr(bpy.types.Scene, "vse_instructor_stream_host"):
@@ -111,6 +152,15 @@ def register():
 
 
 def unregister():
+    from ..core.remote_events import PropertyChangeWatcher
+    from ..core.remote_net import MainThreadDispatcher, ServiceClient
+    from ..core.remote_runtime import ObjectRegistry
+
+    PropertyChangeWatcher.uninstall()
+    MainThreadDispatcher.stop()
+    ServiceClient.disconnect()
+    ObjectRegistry.clear()
+
     from ..core.stream_capture import stop_stream
 
     stop_stream(clear_selection=True)
@@ -120,6 +170,12 @@ def unregister():
         del bpy.types.Scene.vse_instructor_props
     if hasattr(bpy.types.Scene, "vse_instructor_server_props"):
         del bpy.types.Scene.vse_instructor_server_props
+    if hasattr(bpy.types.Scene, "ro_settings"):
+        del bpy.types.Scene.ro_settings
+    if hasattr(bpy.types.Scene, "vse_scene_config_settings"):
+        del bpy.types.Scene.vse_scene_config_settings
+    if hasattr(bpy.types.WindowManager, "remote_profile_credentials"):
+        del bpy.types.WindowManager.remote_profile_credentials
     if hasattr(bpy.types.Scene, "vse_instructor_stream_host"):
         del bpy.types.Scene.vse_instructor_stream_host
     if hasattr(bpy.types.Scene, "vse_instructor_stream_port"):

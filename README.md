@@ -10,6 +10,59 @@ The add-on can:
 - render final output,
 - poll for remote jobs,
 - stream selected scene cameras concurrently to a configured host and port.
+- export a versioned JSON configuration of the active Blender scene.
+
+## Export Scene Configuration
+
+In the 3D View, press **N** to open the sidebar and select the **VSE Instructor**
+tab. Use its **Scene Configuration** panel to choose
+an export folder, filename, and scope, then select **Export Scene
+Configuration**. The default scope is **Entire Scene**, which includes hidden
+objects. **Viewport Visible** filters against visibility in the active view
+layer, and **Selected Objects** exports only selected scene objects. Use
+**Data to Include** to choose which object data is exported: location, rotation,
+scale, transform matrices, shape/object data, materials, modifiers,
+constraints, visibility, relationships, and custom properties. These options
+are enabled by default to preserve the complete export. Enable **Detailed Mesh
+Geometry** to include vertex coordinates, edges, and polygon indices; it is
+disabled by default to keep exports compact, and is only available when shape
+data is included.
+
+The output uses schema version `1.0.0`:
+
+- `export_metadata` documents Blender version, export time, coordinate and
+  rotation conventions, unit scale, scope, geometry detail, and the selected
+  `included_data` options.
+- `scene` contains frame/render/unit settings, active camera, active view layer,
+  available 3D viewport context, and custom scene properties when enabled.
+- `collections` is the actual nested collection tree. Each node has a stable
+  export-local ID, parent ID, and child nodes. Directly linked object IDs and
+  collection/view-layer visibility follow the **Relationships** and
+  **Visibility** checkboxes, respectively.
+- `objects` contains one entry per included Blender object. IDs are assigned
+  independently of names. Each optional section appears only when its matching
+  **Data to Include** checkbox is enabled; transform matrices are independently
+  selectable. Relationships use `{ "id", "name", "included" }` references, so
+  excluded parents, cameras, or constraint targets are explicitly marked.
+- `materials` contains unique materials referenced by included objects when
+  **Materials** is enabled. Material-slot records include polygon assignment
+  counts; detailed mesh mode also includes per-polygon material indices when
+  materials are included.
+
+Coordinates are in Blender units (with `unit_scale_length` and the scene unit
+system reported separately); rotations are in radians. The identifier mapping
+is stable and unambiguous within each export, but IDs are export-local rather
+than persisted Blender UUIDs. Optional RNA properties that cannot be read are
+marked with an `unavailable` value instead of aborting the export.
+
+`test/scene_config_smoke.py` creates a representative scene in a fresh Blender
+instance, exports it to `test/scene_config_sample.json`, and checks hierarchy,
+multi-collection membership, parent references, and inclusion of hidden scene
+objects. Run it from the add-on's parent directory with:
+
+```sh
+blender --background --factory-startup --python blender_vse_instructor/test/scene_config_smoke.py
+```
 
 For viewport streaming, select cameras directly in the panel. Each selected
 camera gets its own FFmpeg process and GPU offscreen buffer; streams remain
@@ -47,3 +100,25 @@ The streaming backend must implement `POST /streams/start` with a JSON body
 containing `cameraId` and `ssrc`, and return `rtpPort` and `rtcpPort`. The
 addon sends `POST /streams/stop` with `cameraId` when a camera is deselected.
 The addon does not implement or modify the backend.
+
+## Blender Remote Profile
+
+The **Blender Remote** sidebar page is available in both the 3D Viewport and
+Video Sequencer. Its page navigation is shared by both editors and can be
+extended by registering additional `SidebarPage` entries in
+`ui/panel_profile.py`.
+
+The Profile page supports email/password sign-in with `POST /signin` and
+profile-key validation with `POST /me` using the profile key directly in the
+`Authorization` header. Both endpoints are expected to return
+`{ "ok": true, "data": { "firstname": "...", "lastname": "...", "email": "..." } }`.
+The API base URL is `https://profile-api.savvyaisolution.com`, or
+`http://localhost:4000` when the `DEV` environment variable is set.
+
+The loaded profile and a profile key used for validation are saved in the
+Blender add-on preferences until **Sign Out**. Email passwords are not saved.
+The profile key is stored in Blender preferences and is not encrypted by this
+add-on.
+The sign-in response currently supplies profile data only, so email/password
+sign-in can restore the displayed profile but cannot renew a server-side
+session after Blender restarts unless the API returns a session credential.

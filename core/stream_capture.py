@@ -16,7 +16,7 @@ import numpy as np
 from numpy.lib.stride_tricks import as_strided
 
 
-STREAM_KEY = "vse_instructor_stream"
+STREAM_KEY = "blender_remote_stream"
 STREAM_RESOLUTIONS = {
     "480p": (854, 480),
     "720p": (1280, 720),

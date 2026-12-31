@@ -1,0 +1,2248 @@
+{
+  "schema_version": "1.0.0",
+  "export_metadata": {
+    "exporter": "Scene Configuration Exporter",
+    "blender_version": "4.5.4 LTS",
+    "exported_at": "2026-11-04T10:34:50.459436+00:00",
+    "coordinate_system": "Blender Z-up, right-handed",
+    "length_unit": "Blender units",
+    "unit_scale_length": 1.0,
+    "rotation_unit": "radians",
+    "scope": "SCENE",
+    "detailed_geometry": false,
+    "identifier_strategy": "Deterministic IDs assigned from sorted datablock identities; references are export-local."
+  },
+  "scene": {
+    "name": "Scene",
+    "active_camera": {
+      "id": "object_000005",
+      "name": "Test Camera",
+      "included": true
+    },
+    "active_object": null,
+    "selected_objects": [],
+    "frame": 12,
+    "frame_subframe": 0.0,
+    "frame_start": 1,
+    "frame_end": 250,
+    "render_engine": "BLENDER_EEVEE_NEXT",
+    "unit_settings": {
+      "system": "METRIC",
+      "system_rotation": "DEGREES",
+      "length_unit": "METERS",
+      "mass_unit": "KILOGRAMS",
+      "time_unit": "SECONDS",
+      "scale_length": 1.0
+    },
+    "render_settings": {
+      "resolution_x": 1920,
+      "resolution_y": 1080,
+      "resolution_percentage": 100,
+      "fps": 24,
+      "fps_base": 1.0
+    },
+    "active_view_layer": "ViewLayer",
+    "viewport_context": [
+      {
+        "view_perspective": "PERSP",
+        "view_location": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "view_rotation": [
+          0.7123758792877197,
+          0.4410620927810669,
+          0.28735825419425964,
+          0.4641229212284088
+        ],
+        "view_distance": 17.986562728881836,
+        "view_matrix": [
+          [
+            0.4100283980369568,
+            0.9119764566421509,
+            -0.013264661654829979,
+            0.0
+          ],
+          [
+            -0.4017425775527954,
+            0.19364342093467712,
+            0.8950449228286743,
+            0.0
+          ],
+          [
+            0.8188283443450928,
+            -0.36166495084762573,
+            0.44577890634536743,
+            -17.986562728881836
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "shading_type": "SOLID"
+      }
+    ],
+    "world": {
+      "name": "World",
+      "color": [
+        0.05087608844041824,
+        0.05087608844041824,
+        0.05087608844041824
+      ],
+      "use_nodes": true,
+      "background": {
+        "color": [
+          0.05087608844041824,
+          0.05087608844041824,
+          0.05087608844041824,
+          1.0
+        ],
+        "strength": 1.0
+      },
+      "properties": {}
+    },
+    "properties": {}
+  },
+  "collections": {
+    "id": "collection_000005",
+    "name": "Scene Collection",
+    "parent_id": null,
+    "children": [
+      {
+        "id": "collection_000001",
+        "name": "Collection",
+        "parent_id": "collection_000005",
+        "children": [],
+        "object_ids": [],
+        "visibility": {
+          "viewport": true,
+          "render": true,
+          "hide_select": false,
+          "layer_excluded": false,
+          "layer_viewport_hidden": false,
+          "layer_holdout": false,
+          "layer_indirect_only": false
+        },
+        "properties": {
+          "color_tag": "NONE",
+          "instance_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "custom": {}
+        }
+      },
+      {
+        "id": "collection_000003",
+        "name": "Export Test",
+        "parent_id": "collection_000005",
+        "children": [
+          {
+            "id": "collection_000004",
+            "name": "Nested",
+            "parent_id": "collection_000003",
+            "children": [],
+            "object_ids": [
+              "object_000001",
+              "object_000002",
+              "object_000003",
+              "object_000004",
+              "object_000006",
+              "object_000008"
+            ],
+            "visibility": {
+              "viewport": true,
+              "render": true,
+              "hide_select": false,
+              "layer_excluded": false,
+              "layer_viewport_hidden": false,
+              "layer_holdout": false,
+              "layer_indirect_only": false
+            },
+            "properties": {
+              "color_tag": "NONE",
+              "instance_offset": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "custom": {}
+            }
+          },
+          {
+            "id": "collection_000002",
+            "name": "Empty Collection",
+            "parent_id": "collection_000003",
+            "children": [],
+            "object_ids": [],
+            "visibility": {
+              "viewport": true,
+              "render": true,
+              "hide_select": false,
+              "layer_excluded": false,
+              "layer_viewport_hidden": false,
+              "layer_holdout": false,
+              "layer_indirect_only": false
+            },
+            "properties": {
+              "color_tag": "NONE",
+              "instance_offset": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "custom": {}
+            }
+          }
+        ],
+        "object_ids": [
+          "object_000005",
+          "object_000007"
+        ],
+        "visibility": {
+          "viewport": true,
+          "render": false,
+          "hide_select": false,
+          "layer_excluded": false,
+          "layer_viewport_hidden": false,
+          "layer_holdout": false,
+          "layer_indirect_only": false
+        },
+        "properties": {
+          "color_tag": "NONE",
+          "instance_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "custom": {}
+        }
+      },
+      {
+        "id": "collection_000006",
+        "name": "Secondary Membership",
+        "parent_id": "collection_000005",
+        "children": [],
+        "object_ids": [
+          "object_000004"
+        ],
+        "visibility": {
+          "viewport": true,
+          "render": true,
+          "hide_select": false,
+          "layer_excluded": false,
+          "layer_viewport_hidden": false,
+          "layer_holdout": false,
+          "layer_indirect_only": false
+        },
+        "properties": {
+          "color_tag": "NONE",
+          "instance_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "custom": {}
+        }
+      }
+    ],
+    "object_ids": [],
+    "visibility": {
+      "viewport": true,
+      "render": true,
+      "hide_select": false,
+      "layer_excluded": false,
+      "layer_viewport_hidden": false,
+      "layer_holdout": false,
+      "layer_indirect_only": false
+    },
+    "properties": {
+      "color_tag": "NONE",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "custom": {}
+    }
+  },
+  "objects": [
+    {
+      "id": "object_000001",
+      "name": "Boolean Operand",
+      "type": "MESH",
+      "data": {
+        "name": "Test Mesh.001",
+        "type": "Mesh",
+        "vertex_count": 4,
+        "edge_count": 5,
+        "polygon_count": 2,
+        "properties": {}
+      },
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dimensions": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "bounding_box_local": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": null,
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [],
+        "collections": [
+          {
+            "id": "collection_000004",
+            "name": "Nested",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": true,
+        "render": true,
+        "hide_viewport": false,
+        "hide_get": false,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [],
+      "constraints": [],
+      "materials": [
+        {
+          "slot": 0,
+          "material": {
+            "id": "material_000002",
+            "name": "Test Material",
+            "included": true
+          },
+          "link": "DATA",
+          "polygon_count": 1
+        },
+        {
+          "slot": 1,
+          "material": {
+            "id": "material_000001",
+            "name": "Second Material",
+            "included": true
+          },
+          "link": "DATA",
+          "polygon_count": 1
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "id": "object_000002",
+      "name": "Child",
+      "type": "EMPTY",
+      "data": {
+        "name": null,
+        "type": "EMPTY",
+        "display_type": "PLAIN_AXES",
+        "display_size": 1.0,
+        "instance_collection": null,
+        "instance_type": "NONE"
+      },
+      "transform": {
+        "location": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "rotation": [
+          0.25000011920928955,
+          0.5000001192092896,
+          0.7500002980232239
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          2.0,
+          1.0,
+          0.5
+        ],
+        "dimensions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounding_box_local": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.2842347621917725,
+            -0.5736613273620605,
+            0.25426262617111206,
+            0.0
+          ],
+          [
+            1.196388602256775,
+            0.7897928357124329,
+            0.06780651956796646,
+            0.0
+          ],
+          [
+            -0.9588510990142822,
+            0.21711739897727966,
+            0.4251503348350525,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.2842347621917725,
+            -0.5736613273620605,
+            0.25426262617111206,
+            0.0
+          ],
+          [
+            1.196388602256775,
+            0.7897928357124329,
+            0.06780651956796646,
+            0.0
+          ],
+          [
+            -0.9588510990142822,
+            0.21711739897727966,
+            0.4251503348350525,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.2842347621917725,
+            -0.5736613273620605,
+            0.25426262617111206,
+            1.0
+          ],
+          [
+            1.196388602256775,
+            0.7897928357124329,
+            0.06780651956796646,
+            2.0
+          ],
+          [
+            -0.9588510990142822,
+            0.21711739897727966,
+            0.4251503348350525,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": {
+          "id": "object_000004",
+          "name": "Parent",
+          "included": true
+        },
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [],
+        "collections": [
+          {
+            "id": "collection_000004",
+            "name": "Nested",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": true,
+        "render": true,
+        "hide_viewport": false,
+        "hide_get": false,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [],
+      "constraints": [
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "influence": 1.0,
+          "target": {
+            "id": "object_000004",
+            "name": "Parent",
+            "included": true
+          },
+          "settings": {
+            "is_override_data": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "mute": false,
+            "enabled": true,
+            "show_expanded": true,
+            "is_valid": true,
+            "active": true,
+            "influence": 1.0,
+            "error_location": 0.0,
+            "error_rotation": 0.0,
+            "head_tail": 0.0,
+            "use_bbone_shape": false,
+            "subtarget": "",
+            "use_x": true,
+            "use_y": true,
+            "use_z": true,
+            "invert_x": false,
+            "invert_y": false,
+            "invert_z": false,
+            "use_offset": false
+          },
+          "object_references": {
+            "target": {
+              "id": "object_000004",
+              "name": "Parent",
+              "included": true
+            }
+          }
+        }
+      ],
+      "materials": [],
+      "properties": {}
+    },
+    {
+      "id": "object_000003",
+      "name": "Hidden Object",
+      "type": "EMPTY",
+      "data": {
+        "name": null,
+        "type": "EMPTY",
+        "display_type": "PLAIN_AXES",
+        "display_size": 1.0,
+        "instance_collection": null,
+        "instance_type": "NONE"
+      },
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dimensions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounding_box_local": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": null,
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [],
+        "collections": [
+          {
+            "id": "collection_000004",
+            "name": "Nested",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": false,
+        "render": true,
+        "hide_viewport": false,
+        "hide_get": true,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [],
+      "constraints": [],
+      "materials": [],
+      "properties": {}
+    },
+    {
+      "id": "object_000004",
+      "name": "Parent",
+      "type": "MESH",
+      "data": {
+        "name": "Test Mesh",
+        "type": "Mesh",
+        "vertex_count": 4,
+        "edge_count": 5,
+        "polygon_count": 2,
+        "properties": {}
+      },
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dimensions": [
+          1.0,
+          0.0,
+          0.10000000149011612
+        ],
+        "bounding_box_local": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.10000000149011612
+          ],
+          [
+            0.0,
+            0.0,
+            0.10000000149011612
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.10000000149011612
+          ],
+          [
+            1.0,
+            0.0,
+            0.10000000149011612
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": null,
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [
+          {
+            "id": "object_000002",
+            "name": "Child",
+            "included": true
+          }
+        ],
+        "collections": [
+          {
+            "id": "collection_000004",
+            "name": "Nested",
+            "included": true
+          },
+          {
+            "id": "collection_000006",
+            "name": "Secondary Membership",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": true,
+        "render": false,
+        "hide_viewport": false,
+        "hide_get": false,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [
+        {
+          "name": "Bevel",
+          "type": "BEVEL",
+          "show_viewport": true,
+          "show_render": true,
+          "show_in_editmode": true,
+          "settings": {
+            "show_expanded": true,
+            "use_pin_to_last": false,
+            "is_override_data": false,
+            "use_apply_on_spline": false,
+            "execution_time": 0.0,
+            "persistent_uid": 1277244409,
+            "width": 0.10000000149011612,
+            "width_pct": 0.10000000149011612,
+            "segments": 1,
+            "affect": "EDGES",
+            "limit_method": "ANGLE",
+            "edge_weight": "bevel_weight_edge",
+            "vertex_weight": "bevel_weight_vert",
+            "angle_limit": 0.5235987901687622,
+            "vertex_group": "",
+            "invert_vertex_group": false,
+            "use_clamp_overlap": true,
+            "offset_type": "OFFSET",
+            "profile_type": "SUPERELLIPSE",
+            "profile": 0.5,
+            "material": -1,
+            "loop_slide": true,
+            "mark_seam": false,
+            "mark_sharp": false,
+            "harden_normals": false,
+            "face_strength_mode": "FSTR_NONE",
+            "miter_outer": "MITER_SHARP",
+            "miter_inner": "MITER_SHARP",
+            "spread": 0.10000000149011612,
+            "vmesh_method": "ADJ"
+          },
+          "object_references": {}
+        },
+        {
+          "name": "Boolean",
+          "type": "BOOLEAN",
+          "show_viewport": true,
+          "show_render": true,
+          "show_in_editmode": false,
+          "settings": {
+            "show_expanded": true,
+            "use_pin_to_last": false,
+            "is_override_data": false,
+            "use_apply_on_spline": false,
+            "execution_time": 0.0,
+            "persistent_uid": 1355493870,
+            "operation": "DIFFERENCE",
+            "operand_type": "OBJECT",
+            "double_threshold": 9.999999974752427e-07,
+            "solver": "EXACT",
+            "use_self": false,
+            "use_hole_tolerant": false,
+            "material_mode": "INDEX",
+            "debug_options": []
+          },
+          "object_references": {
+            "object": {
+              "id": "object_000001",
+              "name": "Boolean Operand",
+              "included": true
+            }
+          }
+        }
+      ],
+      "constraints": [],
+      "materials": [
+        {
+          "slot": 0,
+          "material": {
+            "id": "material_000002",
+            "name": "Test Material",
+            "included": true
+          },
+          "link": "DATA",
+          "polygon_count": 1
+        },
+        {
+          "slot": 1,
+          "material": {
+            "id": "material_000001",
+            "name": "Second Material",
+            "included": true
+          },
+          "link": "DATA",
+          "polygon_count": 1
+        }
+      ],
+      "properties": {}
+    },
+    {
+      "id": "object_000005",
+      "name": "Test Camera",
+      "type": "CAMERA",
+      "data": {
+        "name": "Test Camera",
+        "type": "Camera",
+        "camera_type": "PERSP",
+        "lens": 50.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "sensor_fit": "AUTO",
+        "clip_start": 0.10000000149011612,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "properties": {}
+      },
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dimensions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounding_box_local": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": null,
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [],
+        "collections": [
+          {
+            "id": "collection_000003",
+            "name": "Export Test",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": true,
+        "render": true,
+        "hide_viewport": false,
+        "hide_get": false,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [],
+      "constraints": [],
+      "materials": [],
+      "properties": {}
+    },
+    {
+      "id": "object_000006",
+      "name": "Test Curve",
+      "type": "CURVE",
+      "data": {
+        "name": "Test Curve",
+        "type": "Curve",
+        "dimensions": "3D",
+        "bevel_depth": 0.0,
+        "bevel_resolution": 4,
+        "resolution_u": 12,
+        "splines": [
+          {
+            "type": "POLY",
+            "point_count": 2,
+            "bezier_point_count": 0,
+            "cyclic": false,
+            "resolution": 12
+          }
+        ],
+        "properties": {}
+      },
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dimensions": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "bounding_box_local": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": null,
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [],
+        "collections": [
+          {
+            "id": "collection_000004",
+            "name": "Nested",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": true,
+        "render": true,
+        "hide_viewport": false,
+        "hide_get": false,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [],
+      "constraints": [],
+      "materials": [],
+      "properties": {}
+    },
+    {
+      "id": "object_000007",
+      "name": "Test Light",
+      "type": "LIGHT",
+      "data": {
+        "name": "Test Light",
+        "type": "AreaLight",
+        "light_type": "AREA",
+        "energy": 10.0,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "use_shadow": true,
+        "shape": "SQUARE",
+        "size": 0.25,
+        "size_y": 0.25,
+        "angle": null,
+        "spot_size": null,
+        "spot_blend": null,
+        "properties": {}
+      },
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dimensions": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounding_box_local": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": null,
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [],
+        "collections": [
+          {
+            "id": "collection_000003",
+            "name": "Export Test",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": true,
+        "render": true,
+        "hide_viewport": false,
+        "hide_get": false,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [],
+      "constraints": [],
+      "materials": [],
+      "properties": {}
+    },
+    {
+      "id": "object_000008",
+      "name": "Test Text",
+      "type": "FONT",
+      "data": {
+        "name": "Test Text",
+        "type": "TextCurve",
+        "dimensions": "2D",
+        "bevel_depth": 0.0,
+        "bevel_resolution": 4,
+        "resolution_u": 12,
+        "splines": [],
+        "body": "Scene export",
+        "font": "Bfont Regular",
+        "font_filepath": "<builtin>",
+        "align_x": "LEFT",
+        "align_y": "TOP_BASELINE",
+        "size": 1.0,
+        "extrude": 0.0,
+        "space_character": 1.0,
+        "space_word": 1.0,
+        "space_line": 1.0,
+        "properties": {}
+      },
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_unit": "radians",
+        "rotation_representation": "Euler XYZ converted from the local transform",
+        "rotation_mode": "XYZ",
+        "active_rotation": {
+          "mode": "XYZ",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_axis_angle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dimensions": [
+          5.35099983215332,
+          0.921000063419342,
+          0.0
+        ],
+        "bounding_box_local": [
+          [
+            0.04000000283122063,
+            -0.23000000417232513,
+            0.0
+          ],
+          [
+            0.04000000283122063,
+            -0.23000000417232513,
+            0.0
+          ],
+          [
+            0.04000000283122063,
+            0.6910000443458557,
+            0.0
+          ],
+          [
+            0.04000000283122063,
+            0.6910000443458557,
+            0.0
+          ],
+          [
+            5.390999794006348,
+            -0.23000000417232513,
+            0.0
+          ],
+          [
+            5.390999794006348,
+            -0.23000000417232513,
+            0.0
+          ],
+          [
+            5.390999794006348,
+            0.6910000443458557,
+            0.0
+          ],
+          [
+            5.390999794006348,
+            0.6910000443458557,
+            0.0
+          ]
+        ],
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "local_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "basis_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relationships": {
+        "parent": null,
+        "parent_type": "OBJECT",
+        "parent_bone": null,
+        "children": [],
+        "collections": [
+          {
+            "id": "collection_000004",
+            "name": "Nested",
+            "included": true
+          }
+        ],
+        "instance_collection": null
+      },
+      "visibility": {
+        "viewport": true,
+        "render": true,
+        "hide_viewport": false,
+        "hide_get": false,
+        "display_type": "TEXTURED",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "display": {
+          "show_name": false,
+          "show_axis": false,
+          "show_wire": false,
+          "show_in_front": false
+        }
+      },
+      "modifiers": [],
+      "constraints": [],
+      "materials": [],
+      "properties": {}
+    }
+  ],
+  "materials": [
+    {
+      "id": "material_000001",
+      "name": "Second Material",
+      "base_color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "diffuse_color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4000000059604645,
+      "alpha": null,
+      "use_nodes": false,
+      "properties": {}
+    },
+    {
+      "id": "material_000002",
+      "name": "Test Material",
+      "base_color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "diffuse_color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4000000059604645,
+      "alpha": null,
+      "use_nodes": false,
+      "properties": {}
+    }
+  ]
+}
