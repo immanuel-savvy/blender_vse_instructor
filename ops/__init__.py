@@ -16,6 +16,7 @@ from .ui_ops_remote import (
     RO_OT_clear_log,
 )
 from .op_profile_auth import classes as profile_auth_classes
+from .op_vm_aircode import BLENDER_REMOTE_OT_RunAircode
 
 classes = [
     IMPORT_INSTRUCTION_OT_Operator,
@@ -33,6 +34,7 @@ classes = [
     RO_OT_refresh_object,
     RO_OT_toggle_play,
     RO_OT_clear_log,
+    BLENDER_REMOTE_OT_RunAircode,
 ] + list(profile_auth_classes)
 
 def register():

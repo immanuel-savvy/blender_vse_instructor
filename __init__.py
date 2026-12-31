@@ -21,6 +21,7 @@ except ModuleNotFoundError:  # pragma: no cover - Blender-only environment
 if bpy is not None:
     from . import ops
     from . import ui
+    from .core.vm_runtime import vm_runtime
     # from .core.vse_builder import start_status_worker
 
     if _needs_reload:
@@ -39,11 +40,15 @@ def register():
     # start_status_worker()
     ops.register()
     ui.register()
+    from .core.vm_runtime import vm_runtime
+    vm_runtime.start()
     print("Blender Remote registered")
 
 def unregister():
     if bpy is None:
         return
+    from .core.vm_runtime import vm_runtime
+    vm_runtime.close()
     ui.unregister()
     ops.unregister()
     print("Blender Remote unregistered")

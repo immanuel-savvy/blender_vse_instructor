@@ -1,3 +1,5 @@
+import traceback
+
 import bpy
 
 class Logger:
@@ -47,3 +49,8 @@ class Logger:
         cls._buffer.append(line)
         print(line)
         cls._push_ui(line)
+
+    @classmethod
+    def exception(cls, msg: str):
+        details = traceback.format_exc().rstrip()
+        cls.error("{}\n{}".format(msg, details))
