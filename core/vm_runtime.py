@@ -36,6 +36,7 @@ class VMRuntime:
         self.manager = None
         self.account = None
         self.timer = None
+        self.primitive_bridge = None
         self.initializing_task = None
         self._poll_registered = False
         self._closed = False
@@ -53,7 +54,11 @@ class VMRuntime:
         loop = self._ensure_loop()
         if loop.is_running():
             return
+        if self.primitive_bridge is not None:
+            self.primitive_bridge.dispatcher.drain()
         loop.run_until_complete(asyncio.sleep(0))
+        if self.primitive_bridge is not None:
+            self.primitive_bridge.dispatcher.drain()
 
     def _poll(self):
         if self._closed:
@@ -94,6 +99,9 @@ class VMRuntime:
         )
         self.account = await self.manager.add_account("blender-text-editor")
         register(self.account)
+        from .native_primitives import register_primitives
+
+        self.primitive_bridge = await register_primitives(self, self.account)
         Logger.info("GodProtocol VM initialized")
         Logger.info(
             "Worker pool: {}".format(self.manager.get_worker_stats())
@@ -142,6 +150,9 @@ class VMRuntime:
         if self.manager is not None:
             await self.manager.close()
             Logger.info("GodProtocol VM closed")
+        if self.primitive_bridge is not None:
+            self.primitive_bridge.close()
+            self.primitive_bridge = None
         self.manager = None
         self.account = None
         self.initializing_task = None

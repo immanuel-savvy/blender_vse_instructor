@@ -122,3 +122,48 @@ add-on.
 The sign-in response currently supplies profile data only, so email/password
 sign-in can restore the displayed profile but cannot renew a server-side
 session after Blender restarts unless the API returns a session credential.
+
+## Aircode Blender Primitives
+
+The add-on registers the classes from `blender_remote/primitives` with its
+GodProtocol VM at runtime initialization. Primitive construction and Blender
+data access are dispatched on Blender's main thread. Mesh primitives created
+from Aircode are attached to the active scene and synchronized through their
+existing draw/update implementation.
+
+To try a primitive from Blender's Text Editor, run a Python text block like:
+
+```python
+import bpy
+
+SOURCE = """\
+cube = Cube(2, 3, 4)
+cube.vertices[0].location["x"] = -2
+display(cube.faces.len())
+cube
+"""
+
+bpy.ops.blender_remote.run_aircode(
+    source=SOURCE,
+    path="primitive-smoke.air",
+)
+```
+
+The result is a real Blender mesh object. This example logs `6`, changes one
+vertex through the primitive's public `location` mapping, and returns the
+primitive instance to the VM. The returned instance can be stored and used by
+subsequent Aircode expressions. Geometry collection properties retain their
+native nested structures; for example, `cube.faces` is a face collection and
+`cube.vertices` is a vertex collection.
+The current Aircode parser does not accept a direct class-method expression
+such as `Scene.current()`; call it through an instance as `Scene().current()`.
+
+Run the integration smoke test from this add-on's parent directory with:
+
+```sh
+blender --background --factory-startup --python blender_remote/test/test_native_primitives.py
+```
+
+This checks Aircode construction and return values, topology access, geometry
+synchronization, scene-instance returns, and dispatch of Blender datablock
+access from a worker thread.

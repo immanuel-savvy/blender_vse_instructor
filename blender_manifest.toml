@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "blender_remote"
-version = "1.0.3"
+version = "1.0.4"
 name = "Blender Remote"
 tagline = "Remote control and instruction tools for Blender"
 maintainer = "Immanuel Savvy"
