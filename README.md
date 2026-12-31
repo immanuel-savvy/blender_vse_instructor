@@ -149,6 +149,23 @@ bpy.ops.blender_remote.run_aircode(
 )
 ```
 
+For a visible end-to-end check, run
+[`test/viewport_aircode_smoke.py`](./test/viewport_aircode_smoke.py) from
+Blender's Text Editor. It queues Aircode through the add-on, waits for the
+named scene and three meshes to appear, verifies their topology, transformed
+coordinates, and material shader values, then selects the meshes and frames
+them in a 3D Viewport. The VM's `display(...)` output and the script's viewport
+status appear in Blender's console. A `wait(1000)` between before/after
+messages makes the one-second Aircode delay observable. Execution also logs
+resolved Aircode steps, cooperative yields, GodProtocol manager clock ticks,
+and VM elapsed time. The showcase waits for the queued VM execution to finish
+before checking scene materials and transforms, avoiding validation against
+partially-created objects.
+The Blender runtime overrides the Account's `wait` callable through
+`account.vm.set`; it awaits the add-on's `bpy.app.timers`-backed timer rather
+than blocking with Python sleep. Server hosts retain the VM's own async timer
+defaults and do not need Blender-specific changes.
+
 The result is a real Blender mesh object. This example logs `6`, changes one
 vertex through the primitive's public `location` mapping, and returns the
 primitive instance to the VM. The returned instance can be stored and used by
@@ -164,6 +181,7 @@ Run the integration smoke test from this add-on's parent directory with:
 blender --background --factory-startup --python blender_remote/test/test_native_primitives.py
 ```
 
-This checks Aircode construction and return values, topology access, geometry
-synchronization, scene-instance returns, and dispatch of Blender datablock
-access from a worker thread.
+This checks Aircode construction and return values, topology access, scene
+creation and membership, Cube/Cylinder/Sphere mesh generation, transform
+synchronization, material assignment and shader properties, scene cleanup,
+and dispatch of Blender datablock access from a worker thread.

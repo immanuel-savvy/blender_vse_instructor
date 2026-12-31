@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Blender Remote",
     "author": "Immanuel Savvy",
-    "version": (1, 0, 4),
+    "version": (1, 0, 8),
     "blender": (4, 5, 0),
     "location": "Sequencer and 3D View > Sidebar",
     "description": "Build VSE sequences and manage remote Blender objects",

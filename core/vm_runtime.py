@@ -38,8 +38,13 @@ class VMRuntime:
         self.timer = None
         self.primitive_bridge = None
         self.initializing_task = None
+        self._execution_tasks = set()
         self._poll_registered = False
         self._closed = False
+
+    @property
+    def is_executing(self):
+        return bool(self._execution_tasks)
 
     def _ensure_loop(self):
         if self.loop is None:
@@ -59,6 +64,11 @@ class VMRuntime:
         loop.run_until_complete(asyncio.sleep(0))
         if self.primitive_bridge is not None:
             self.primitive_bridge.dispatcher.drain()
+
+    async def _wait(self, duration=0):
+        if self.timer is None:
+            raise RuntimeError("Blender VM timer is not initialized")
+        await self.timer.sleep(max(0, float(duration)))
 
     def _poll(self):
         if self._closed:
@@ -99,6 +109,11 @@ class VMRuntime:
         )
         self.account = await self.manager.add_account("blender-text-editor")
         register(self.account)
+        self.account.vm.set(
+            "wait",
+            self._wait,
+            [{"name": "duration", "position": 0}],
+        )
         from .native_primitives import register_primitives
 
         self.primitive_bridge = await register_primitives(self, self.account)
@@ -112,6 +127,7 @@ class VMRuntime:
         task = loop.create_task(
             self._run_source(source, path)
         )
+        self._execution_tasks.add(task)
         task.add_done_callback(self._task_done)
         return task
 
@@ -131,7 +147,33 @@ class VMRuntime:
         Logger.info("Aircode module loaded")
 
         Logger.info("Executing complete Aircode module in VM")
-        result = await self.account.run({"config": modules[0]})
+        previous_stats = self.account.vm.last_execution_stats
+        previous_execution_id = (
+            previous_stats.get("execution_id")
+            if previous_stats is not None
+            else None
+        )
+        previous_tick_count = self.manager.tick_count
+        try:
+            result = await self.account.run({"config": modules[0]})
+        finally:
+            stats = self.account.vm.last_execution_stats
+            if (
+                stats is not None
+                and stats.get("execution_id") != previous_execution_id
+            ):
+                clock_ticks = self.manager.tick_count - previous_tick_count
+                Logger.info(
+                    "VM execution stats: {} interpreter steps "
+                    "(resolved Aircode nodes), {} cooperative yield(s), "
+                    "{} GodProtocol clock tick(s), {:.3f} ms, {}".format(
+                        stats["steps"],
+                        stats["clock_yields"],
+                        clock_ticks,
+                        stats["elapsed_ms"],
+                        "success" if stats["success"] else "failed",
+                    )
+                )
         from godprotocol_vm.datatypes import literal
 
         log_result = await literal(result)
@@ -167,6 +209,7 @@ class VMRuntime:
             self._poll_registered = False
 
     def _task_done(self, task):
+        self._execution_tasks.discard(task)
         try:
             task.result()
         except asyncio.CancelledError:
