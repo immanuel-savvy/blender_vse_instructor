@@ -175,6 +175,78 @@ native nested structures; for example, `cube.faces` is a face collection and
 The current Aircode parser does not accept a direct class-method expression
 such as `Scene.current()`; call it through an instance as `Scene().current()`.
 
+### Curve geometry
+
+The add-on also registers Blender-independent `Polyline`, `Bezier`, `Nurbs`,
+and `Curve` classes with the VM. Curve evaluation, editing, transforms, frames,
+and subdivision use Python math and do not access `bpy`. A `Curve` retains its
+individual spline instances in order; it does not flatten their topology.
+
+An Aircode script can evaluate a spline, convert it to the add-on's custom
+`Mesh`, and add that mesh to the active Blender scene:
+
+```aircode
+path = Polyline([[0, 0, 0], [0, 0, 2]])
+curve = Curve([path])
+display(curve.evaluate(0.5))
+
+mesh = path.to_mesh()
+mesh.name = "AircodeCurve"
+scene = Scene().current()
+scene.auto_draw = true
+scene.add(mesh)
+mesh
+```
+
+`Polyline` accepts points directly. `Bezier` infers the degree for a single
+quadratic or cubic segment (or a chained cubic); `Nurbs(points, degree)` accepts
+an optional degree as its second argument. Set `spline.closed = true` to close
+a polyline or NURBS curve; a closed NURBS requires its first and last control
+points to coincide. Conversion defaults to a wire mesh. To sweep a closed
+profile in the local XY plane, pass it as the second argument and set the third
+argument to `true` to cap an open path:
+
+```aircode
+profile = Polyline([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]])
+profile.closed = true
+mesh = path.to_mesh(32, profile, true)
+scene = Scene().current()
+scene.auto_draw = true
+scene.add(mesh)
+```
+
+Planar fills accept a closed spline or a `Curve` containing closed contours.
+Nested contours are interpreted as holes using even/odd containment; contours
+must be planar and may not intersect or touch. Aircode passes `null` for the
+unused profile argument:
+
+```aircode
+outer = Polyline([[0, 0, 0], [4, 0, 0], [4, 4, 0], [0, 4, 0]])
+outer.closed = true
+hole = Polyline([[1, 1, 0], [3, 1, 0], [3, 3, 0], [1, 3, 0]])
+hole.closed = true
+mesh = Curve([outer, hole]).to_mesh(32, null, false, true)
+scene = Scene().current()
+scene.auto_draw = true
+scene.add(mesh)
+```
+
+The profile sweep currently requires a closed `Polyline` whose points lie in
+local XY. The fill converter triangulates simple contours; self-intersecting,
+touching, or non-planar contours raise an error rather than producing a
+success-shaped mesh. `test/test_curves.py` exercises spline math without
+Blender, and `test/test_curve_blender.py` verifies Aircode registration,
+wire/sweep/fill conversion, returned native mesh instances, and Blender mesh
+synchronization. The Blender test leaves its three generated mesh objects in a
+uniquely named `AircodeCurveTest_*` collection, selects them, and frames them
+when a 3D View is available. From the add-on's parent directory, run the tests
+with:
+
+```sh
+PYTHONPATH=. python -m unittest blender_remote.test.test_curves
+blender --background --factory-startup --python blender_remote/test/test_curve_blender.py
+```
+
 Run the integration smoke test from this add-on's parent directory with:
 
 ```sh

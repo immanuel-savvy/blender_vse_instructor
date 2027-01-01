@@ -8,11 +8,13 @@ from .edge import Edge
 from .vertex import Vertex
 class Mesh(Geometry):
 
-    def __init__(self, faces=None):
+    def __init__(self, faces=None, *, edges=None, vertices=None):
 
         self._faces = []
         self._edges = []
         self._vertices = []
+        self._loose_edges = []
+        self._loose_vertices = []
 
         self._name = "Mesh"
         self._scene = None
@@ -22,6 +24,14 @@ class Mesh(Geometry):
 
         if faces is not None:
             self._collection_extend(faces)
+        if edges is not None:
+            for edge in edges:
+                self._append_edge(edge)
+        if vertices is not None:
+            for vertex in vertices:
+                self._append_vertex(vertex)
+        if edges is not None or vertices is not None:
+            self._mark_dirty()
 
     @property
     def _is_collection(self):
@@ -111,9 +121,79 @@ class Mesh(Geometry):
 
         removed = self._faces.pop(index)
         removed._remove_owner(self)
-
         self._mark_dirty()
+        return self
 
+    def _append_edge(self, edge):
+        if not (
+            hasattr(edge, "_start")
+            and hasattr(edge, "_end")
+            and not getattr(edge, "_is_edge_array", False)
+        ):
+            raise TypeError("A Mesh can only contain individual Edges.")
+        if any(item is edge for item in self._loose_edges):
+            return False
+        self._loose_edges.append(edge)
+        edge._add_owner(self)
+        return True
+
+    def _append_vertex(self, vertex):
+        if not (
+            hasattr(vertex, "location")
+            and not getattr(vertex, "_is_vertex_array", False)
+        ):
+            raise TypeError("A Mesh can only contain individual Vertices.")
+        if any(item is vertex for item in self._loose_vertices):
+            return False
+        self._loose_vertices.append(vertex)
+        vertex._add_owner(self)
+        return True
+
+    def add_edge(self, edge):
+        if self._append_edge(edge):
+            self._mark_dirty()
+        return self
+
+    def delete_edge(self, edge):
+        for index, item in enumerate(self._loose_edges):
+            if item is edge:
+                self._loose_edges.pop(index)
+                edge._remove_owner(self)
+                self._mark_dirty()
+                break
+        return self
+
+    def add_vertex(self, vertex):
+        if self._append_vertex(vertex):
+            self._mark_dirty()
+        return self
+
+    def delete_vertex(self, vertex):
+        for index, item in enumerate(self._loose_vertices):
+            if item is vertex:
+                self._loose_vertices.pop(index)
+                vertex._remove_owner(self)
+                self._mark_dirty()
+                break
+        return self
+
+    def merge(self, other):
+        if not isinstance(other, Mesh):
+            raise TypeError("Can only merge another Mesh")
+        for vertex in tuple(other._loose_vertices):
+            other._loose_vertices.remove(vertex)
+            vertex._remove_owner(other)
+            self._append_vertex(vertex)
+        for edge in tuple(other._loose_edges):
+            other._loose_edges.remove(edge)
+            edge._remove_owner(other)
+            self._append_edge(edge)
+        for face in tuple(other._faces):
+            other._faces.remove(face)
+            face._remove_owner(other)
+            self._append_face(face)
+        other._collect_topology()
+        self._mark_dirty()
         return self
 
     # FACE REPLACEMENT
@@ -184,6 +264,13 @@ class Mesh(Geometry):
 
                 for vertex in (edge._start, edge._end):
                     vertices[id(vertex)] = vertex
+
+        for edge in self._loose_edges:
+            edges[id(edge)] = edge
+            for vertex in (edge._start, edge._end):
+                vertices[id(vertex)] = vertex
+        for vertex in self._loose_vertices:
+            vertices[id(vertex)] = vertex
 
         self._faces = SpatialOrdering.faces(
             self._faces
